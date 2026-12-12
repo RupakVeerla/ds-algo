@@ -35,7 +35,6 @@ func (l *doublelinkedlist) Append(val interface{}) {
 	l.tail.next = n
 	l.tail = n
 	l.length++
-	return
 }
 
 func (l *doublelinkedlist) Prepend(val interface{}) {
@@ -44,6 +43,7 @@ func (l *doublelinkedlist) Prepend(val interface{}) {
 		next:     l.head,
 		previous: nil,
 	}
+	l.head.previous = n
 	l.head = n
 	l.length++
 }
@@ -65,14 +65,13 @@ func (l *doublelinkedlist) Insert(val interface{}, index int) {
 		}
 	} else {
 		n = l.tail
-		for i := 1; i < l.length-index; i++ {
+		for i := 0; i < l.length-index; i++ {
 			n = n.previous
 		}
 	}
 	next := n.next
-	previous := n.previous
-	node := &node{val, next, previous}
-	n.previous = node
+	node := &node{val, next, n}
+	next.previous = node
 	n.next = node
 	l.length++
 }
@@ -95,13 +94,13 @@ func (l *doublelinkedlist) Delete(index int) {
 	}
 	var n *node
 	if l.length/2 > index {
-		n := l.head
+		n = l.head
 		for i := 1; i < index; i++ {
 			n = n.next
 		}
 	} else {
-		n := l.tail
-		for i := 1; i < l.length-index; i++ {
+		n = l.tail
+		for i := 0; i < l.length-index; i++ {
 			n = n.previous
 		}
 	}
